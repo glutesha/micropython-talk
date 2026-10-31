@@ -21,12 +21,15 @@ const { frontmatter } = Astro.props;
         >
             {frontmatter.title}
         </p>
-        <div
+        <main
+            id="slide"
+            data-next={frontmatter.next}
+            data-prev={frontmatter.prev}
             transition:animate="slide"
             class="flex flex-col prose h-screen justify-center p-20 text-3xl/9.5"
         >
             <slot />
-        </div>
+        </main>
         <div class="fixed bottom-0 -mb-5 p-5 flex gap-2 items-center">
             <Icon width={16} />
             <p class="font-light text-xl">Basics of MicroPython</p>
@@ -41,6 +44,27 @@ const { frontmatter } = Astro.props;
             </p>
             <a href={frontmatter.next}>&gt;</a>
         </div>
+        <script>
+            import { navigate } from "astro:transitions/client";
+
+            const NEXT = ["ArrowRight", "ArrowDown", "PageDown"];
+            const PREV = ["ArrowLeft", "ArrowUp", "PageUp"];
+
+            window.addEventListener("keydown", (event) => {
+                const dir = NEXT.includes(event.key)
+                    ? "next"
+                    : PREV.includes(event.key)
+                      ? "prev"
+                      : null;
+                if (!dir) return;
+
+                const url = document.getElementById("slide")?.dataset[dir];
+                if (url) {
+                    event.preventDefault();
+                    navigate(url);
+                }
+            });
+        </script>
     </body>
     <ClientRouter />
 </html>
