@@ -3,8 +3,7 @@ import "../styles/global.css";
 import Icon from "../../public/favicon.svg";
 
 import { ClientRouter } from "astro:transitions";
-import ClientRouter from "astro/components/ClientRouter.astro";
-const { title, page, prev, next } = Astro.props;
+const { frontmatter } = Astro.props;
 ---
 
 <html lang="en">
@@ -16,8 +15,16 @@ const { title, page, prev, next } = Astro.props;
         <title>MicroPython</title>
     </head>
     <body class="bg-neutral-900 text-neutral-50 font-text">
-        <p class="fixed top-0 p-5 text-xl font-light">{title}</p>
-        <div class="flex flex-col h-screen justify-center p-20 text-3xl/9.5">
+        <p
+            transition:animate="slide"
+            class="fixed top-0 p-5 text-xl font-light"
+        >
+            {frontmatter.title}
+        </p>
+        <div
+            transition:animate="slide"
+            class="flex flex-col prose h-screen justify-center p-20 text-3xl/9.5"
+        >
             <slot />
         </div>
         <div class="fixed bottom-0 -mb-5 p-5 flex gap-2 items-center">
@@ -25,9 +32,14 @@ const { title, page, prev, next } = Astro.props;
             <p class="font-light text-xl">Basics of MicroPython</p>
         </div>
         <div class="flex flex-row gap-5 fixed bottom-0 right-0 p-5 -mb-1 text-2xl">
-            <a href={prev}>&lt;</a>
-            <p class="w-[3ch] text-center tabular-nums">{page}</p>
-            <a href={next}>&gt;</a>
+            <a href={frontmatter.prev}>&lt;</a>
+            <p
+                transition:animate="slide"
+                class="w-[3ch] text-center tabular-nums"
+            >
+                {frontmatter.page}
+            </p>
+            <a href={frontmatter.next}>&gt;</a>
         </div>
     </body>
     <ClientRouter />
