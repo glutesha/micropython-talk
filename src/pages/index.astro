@@ -1,16 +1,13 @@
 ---
+import Slide from "../layouts/Slide.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Slide title="Basics of MicroPython" page="1" next="/devices">
+    <h1>MicroPython</h1>
+    <p>
+        MicroPython is an implementation of Python 3 optimized to run on
+        microcontrollers and devices with limited performance. It is a compiler
+        and a runtime that runs directly on the hardware, instead of relying on
+        an operating system.
+    </p>
+</Slide>
