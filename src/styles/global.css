@@ -55,5 +55,5 @@ codapi-output {
 }
 
 codapi-output a{
-    @apply w-6 self-end absolute -mt-2
+    @apply text-xl self-end absolute -mt-5 -mr-3
 }

@@ -51,6 +51,12 @@ const { frontmatter } = Astro.props;
             const PREV = ["ArrowLeft", "ArrowUp", "PageUp"];
 
             window.addEventListener("keydown", (event) => {
+                const target = event.target as HTMLElement;
+                if (
+                    target.isContentEditable ||
+                    target.closest("input, textarea, select")
+                )
+                    return;
                 const dir = NEXT.includes(event.key)
                     ? "next"
                     : PREV.includes(event.key)

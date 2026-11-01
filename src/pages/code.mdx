@@ -5,7 +5,19 @@ page: 6
 next: /
 prev: /why
 ---
-import Editor from "../components/Editor.astro";
+import PythonEditor from "../components/PythonEditor.astro";
+import MicroPythonEditor from "../components/MicroPythonEditor.astro";
+
 
 # Talk is cheap, show me the code
-<Editor code={`msg = "Hello, World!"\nprint(msg)`} />
+<div class="flex gap-5">
+    <PythonEditor code={`
+msg = "Hello, World!"
+print(msg)
+`} />
+    
+    <MicroPythonEditor code={`
+msg = "Hello, World!"
+print(msg)
+`} />
+</div>

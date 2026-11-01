@@ -1,0 +1,72 @@
+---
+const { code } = Astro.props;
+const source = code.trim();
+const id = `micropython-codapi-src-${crypto.randomUUID().slice(0, 8)}`;
+---
+
+<div class="flex-1 min-w-0">
+    <div
+        class="mpy-editor max-w-150 overflow-hidden rounded-md mt-5 outline-2 outline-neutral-700"
+        data-bridge={id}
+        data-code={source}
+    ></div>
+    <code id={id} hidden>
+        {source}
+    </code>
+    <codapi-snippet
+        engine="serial"
+        sandbox="micropython"
+        editor="external"
+        selector={`#${id}`}
+    ></codapi-snippet>
+</div>
+
+<script>
+    import { EditorView, basicSetup } from "codemirror";
+    import { keymap } from "@codemirror/view";
+    import { Prec } from "@codemirror/state";
+    import { indentUnit } from "@codemirror/language";
+    import { indentWithTab } from "@codemirror/commands";
+    import { python } from "@codemirror/lang-python";
+    import { vscodeDark } from "@uiw/codemirror-theme-vscode";
+    import "./serial-engine.js";
+
+    type Snippet = HTMLElement & { execute?: () => void };
+    document.addEventListener("astro:page-load", () => {
+        document
+            .querySelectorAll<HTMLElement>(".mpy-editor")
+            .forEach((host) => {
+                const bridge = document.getElementById(host.dataset.bridge!);
+                if (!bridge) return;
+                const snippet = bridge.nextElementSibling as Snippet | null;
+
+                new EditorView({
+                    doc: host.dataset.code ?? "",
+                    parent: host,
+                    extensions: [
+                        Prec.highest(
+                            keymap.of([
+                                {
+                                    key: "Mod-Enter",
+                                    run: () => {
+                                        snippet?.execute?.();
+                                        return true;
+                                    },
+                                },
+                            ]),
+                        ),
+                        basicSetup,
+                        keymap.of([indentWithTab]),
+                        indentUnit.of("    "),
+                        python(),
+                        vscodeDark,
+                        EditorView.updateListener.of((update) => {
+                            if (update.docChanged)
+                                bridge.textContent =
+                                    update.state.doc.toString();
+                        }),
+                    ],
+                });
+            });
+    });
+</script>
