@@ -2,6 +2,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap");
 @import "tailwindcss";
 
+/* Markdown */
 h1 {
     @apply text-6xl font-bold pt-4 pb-2
 }
@@ -15,10 +16,44 @@ h3 {
 }
 
 code {
-    @apply bg-neutral-800 p-0.5 rounded-sm
+    @apply bg-neutral-950 px-0.5 pb-0.5 rounded-md text-wrap wrap-break-word
 }
 
+blockquote {
+    @apply border-l-4 border-neutral-500 pl-4  my-4;
+}
+
+/* Fonts */
 @theme {
   --font-text: "Inter", sans-serif;
   --font-code: "JetBrains Mono", sans-serif;
+}
+
+/* Codapi */
+codapi-toolbar {
+    @apply flex flex-row items-center w-150 gap-5 p-2 -ml-2.5 pt-4
+}
+
+codapi-toolbar button {
+    @apply h-12 w-20 bg-neutral-600 rounded-xl shadow-black transition-all ease-in-out duration-200
+}
+
+codapi-toolbar button:hover {
+    @apply bg-neutral-500 -translate-y-0.5
+}
+
+codapi-toolbar button:active {
+    @apply bg-neutral-500 translate-y-0.5
+}
+
+codapi-status {
+    @apply flex flex-row gap-2 font-code mr-auto fill-neutral-100
+}
+
+codapi-output {
+    @apply flex flex-col bg-neutral-950 mt-2 max-w-150 p-5 rounded-md outline-2 outline-neutral-700
+}
+
+codapi-output a{
+    @apply w-6 self-end absolute -mt-2
 }
