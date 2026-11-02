@@ -4,9 +4,10 @@ const source = code.trim();
 const id = `codapi-src-${crypto.randomUUID().slice(0, 8)}`;
 ---
 
-<div class="flex-1 min-w-0">
+<div class="flex-1 min-w-0 mt-5">
+    <h3>Python</h3>
     <div
-        class="py-editor max-w-150 overflow-hidden rounded-md mt-5 outline-2 outline-neutral-700"
+        class="py-editor overflow-hidden rounded-md mt-1 outline-2 outline-neutral-700"
         data-bridge={id}
         data-code={source}
     ></div>

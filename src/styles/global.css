@@ -51,7 +51,7 @@ codapi-status {
 }
 
 codapi-output {
-    @apply flex flex-col bg-neutral-950 mt-2 max-w-150 p-5 rounded-md outline-2 outline-neutral-700
+    @apply flex flex-col bg-neutral-950 mt-2 p-5 rounded-md outline-2 outline-neutral-700
 }
 
 codapi-output a{

@@ -4,9 +4,10 @@ const source = code.trim();
 const id = `micropython-codapi-src-${crypto.randomUUID().slice(0, 8)}`;
 ---
 
-<div class="flex-1 min-w-0">
+<div class="flex-1 min-w-0 mt-5">
+    <h3>MicroPython</h3>
     <div
-        class="mpy-editor max-w-150 overflow-hidden rounded-md mt-5 outline-2 outline-neutral-700"
+        class="mpy-editor overflow-hidden rounded-md mt-1 outline-2 outline-neutral-700"
         data-bridge={id}
         data-code={source}
     ></div>
