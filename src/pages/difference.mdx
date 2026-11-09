@@ -1,8 +1,8 @@
 ---
 layout: ../layouts/Slide.astro
-title: Basics of MicroPython
+title: Standard Libraries
 page: 8
-next: /
+next: /machine
 prev: /shine
 ---
 import PythonEditor from "../components/PythonEditor.astro";
@@ -16,12 +16,3 @@ The standard Python libraries like `asyncio`, `math`, `socket`, `os`, `random` a
 
 <div class="py-2" />
 Besides that, MicroPython provides a variety of specific modules like `machine`, `neopixel`, `network`, `micropython`, `bluetooth` and others to utilize microcontroller's hardware.
-
-<div class="flex">
-<MicroPythonEditor code={`
-import gc # garbage collector
-import machine # functions related to the hardware
-print(gc.mem_free(), "Bytes free")
-print(f"{machine.freq() // 1000000} MHz")
-`} />
-</div>

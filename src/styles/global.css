@@ -15,12 +15,36 @@ h3 {
     @apply text-4xl font-bold pt-4 pb-1
 }
 
+hr {
+    @apply border-neutral-700 border-t-2 mt-5 rounded-full
+}
+
 code {
-    @apply bg-neutral-950 px-1 pb-0.5 rounded-md text-wrap wrap-break-word
+    @apply bg-neutral-800 outline-1 outline-neutral-700 px-1 rounded-md text-wrap wrap-break-word
 }
 
 blockquote {
-    @apply border-l-4 border-neutral-500 pl-4  my-4;
+    @apply border-l-4 border-neutral-500 pl-4 my-4;
+}
+
+table {
+    @apply block w-fit max-w-full overflow-x-auto my-4 rounded-lg outline-1 outline-neutral-700
+}
+
+th {
+    @apply bg-neutral-800 font-semibold text-left
+}
+
+th, td {
+    @apply px-4 py-2 border-b text-2xl border-neutral-700
+}
+
+tr:last-child td {
+    @apply border-b-0
+}
+
+tbody tr:hover {
+    @apply bg-neutral-800/50
 }
 
 /* Fonts */
@@ -63,7 +87,7 @@ codapi-status {
 }
 
 codapi-output {
-    @apply flex flex-col bg-neutral-950 mt-2 p-5 rounded-md outline-2 outline-neutral-700
+    @apply flex flex-col bg-neutral-950 mt-2 p-5 rounded-md outline-1 outline-neutral-700
 }
 
 codapi-output a{
@@ -71,5 +95,5 @@ codapi-output a{
 }
 
 codapi-output code {
-    @apply p-0 bg-transparent rounded-none
+    @apply p-0 bg-transparent rounded-none outline-0
 }
