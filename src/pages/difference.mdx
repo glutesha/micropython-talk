@@ -1,0 +1,27 @@
+---
+layout: ../layouts/Slide.astro
+title: Basics of MicroPython
+page: 8
+next: /
+prev: /shine
+---
+import PythonEditor from "../components/PythonEditor.astro";
+import MicroPythonEditor from "../components/MicroPythonEditor.astro";
+
+
+# Differences with CPython
+Main difference between MicroPython and CPython are the **standard libraries**:
+<div class="py-2" />
+The standard Python libraries like `asyncio`, `math`, `socket`, `os`, `random` and others have been "micro-ified" to use less memory of a microcontroller. It strips them down to their core functionality and removes some of their features.   
+
+<div class="py-2" />
+Besides that, MicroPython provides a variety of specific modules like `machine`, `neopixel`, `network`, `micropython`, `bluetooth` and others to utilize microcontroller's hardware.
+
+<div class="flex">
+<MicroPythonEditor code={`
+import gc # garbage collector
+import machine # functions related to the hardware
+print(gc.mem_free(), "Bytes free")
+print(f"{machine.freq() // 1000000} MHz")
+`} />
+</div>

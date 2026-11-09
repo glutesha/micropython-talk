@@ -1,11 +1,15 @@
 ---
+import USB from "../pages/images/usb.svg";
 const { code } = Astro.props;
 const source = code.trim();
 const id = `micropython-codapi-src-${crypto.randomUUID().slice(0, 8)}`;
 ---
 
 <div class="flex-1 min-w-0 mt-5">
-    <h3>MicroPython</h3>
+    <div class="flex flex-row items-center gap-2 jus">
+        <USB width={40} height={40} class="fill-white mt-3" />
+        <h3>MicroPython</h3>
+    </div>
     <div
         class="mpy-editor overflow-hidden rounded-md mt-1 outline-2 outline-neutral-700"
         data-bridge={id}

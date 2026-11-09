@@ -16,7 +16,7 @@ h3 {
 }
 
 code {
-    @apply bg-neutral-950 px-0.5 pb-0.5 rounded-md text-wrap wrap-break-word
+    @apply bg-neutral-950 px-1 pb-0.5 rounded-md text-wrap wrap-break-word
 }
 
 blockquote {
@@ -27,6 +27,18 @@ blockquote {
 @theme {
   --font-text: "Inter", sans-serif;
   --font-code: "JetBrains Mono", sans-serif;
+
+  @keyframes rainbow {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
 }
 
 /* Codapi */
@@ -56,4 +68,8 @@ codapi-output {
 
 codapi-output a{
     @apply text-xl self-end absolute -mt-5 -mr-3
+}
+
+codapi-output code {
+    @apply p-0 bg-transparent rounded-none
 }

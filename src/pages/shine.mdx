@@ -1,0 +1,24 @@
+---
+layout: ../layouts/Slide.astro
+title: Basics of MicroPython
+page: 7
+next: /difference
+prev: /code
+---
+import PythonEditor from "../components/PythonEditor.astro";
+import MicroPythonEditor from "../components/MicroPythonEditor.astro";
+
+
+<h1 class="text-shadow-lg text-shadow-neutral-500">Make it shine</h1>
+<div class="flex">
+<MicroPythonEditor code={`
+from neopixel import NeoPixel
+from machine import Pin
+
+pixel = NeoPixel(Pin(8), 1)
+pixel[0] = (255, 255, 255)
+pixel.write()
+
+print("Shine bright like a diamond!")
+`} />
+</div>

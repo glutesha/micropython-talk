@@ -2,7 +2,7 @@
 layout: ../layouts/Slide.astro
 title: Basics of MicroPython
 page: 6
-next: /
+next: /shine
 prev: /why
 ---
 import PythonEditor from "../components/PythonEditor.astro";
@@ -11,16 +11,19 @@ import MicroPythonEditor from "../components/MicroPythonEditor.astro";
 
 # Talk is cheap, show me the code
 <div class="flex gap-5">
-    <PythonEditor code={`
+<PythonEditor code={`
+import sys
+print(sys.platform) 
+print(sys.implementation)
 msg = "Hello, World!"
 print(msg)
 `} />
     
-    <MicroPythonEditor code={`
-import neopixel, machine
-pixel = neopixel.NeoPixel(machine.Pin(8), 1)
-pixel[0] = (255, 0, 0)
-pixel.write()
-print("Hello world!")
+<MicroPythonEditor code={`
+import sys
+print(sys.platform) 
+print(sys.implementation)
+msg = "Hello, World!"
+print(msg)
 `} />
 </div>
