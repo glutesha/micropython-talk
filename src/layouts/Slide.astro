@@ -17,7 +17,7 @@ const { frontmatter } = Astro.props;
     <body class="bg-neutral-900 text-neutral-50 font-text">
         <p
             transition:animate="slide"
-            class="fixed top-0 p-5 text-xl font-light"
+            class="fixed top-0 p-5 text-3xl font-light"
         >
             {frontmatter.title}
         </p>
@@ -26,15 +26,15 @@ const { frontmatter } = Astro.props;
             data-next={frontmatter.next}
             data-prev={frontmatter.prev}
             transition:animate="slide"
-            class="flex flex-col prose h-screen justify-center p-20 text-3xl/9.5"
+            class="flex flex-col prose h-screen justify-center p-20 text-5xl/14"
         >
             <slot />
         </main>
         <div class="fixed bottom-0 -mb-5 p-5 flex gap-2 items-center">
-            <Icon width={16} />
-            <p class="font-light text-xl">Basics of MicroPython</p>
+            <Icon width={24} />
+            <p class="font-light text-3xl">MicroPython</p>
         </div>
-        <div class="flex flex-row gap-5 fixed bottom-0 right-0 p-5 -mb-1 text-2xl">
+        <div class="flex flex-row gap-5 fixed bottom-0 right-0 p-5 text-4xl">
             <a href={frontmatter.prev}>&lt;</a>
             <p
                 transition:animate="slide"

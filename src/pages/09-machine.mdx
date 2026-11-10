@@ -3,19 +3,20 @@ layout: ../layouts/Slide.astro
 title: Standard Libraries
 page: 9
 next: /
-prev: /difference
+prev: /08-difference
 ---
 import PythonEditor from "../components/PythonEditor.astro";
 import MicroPythonEditor from "../components/MicroPythonEditor.astro";
 
 
 # `machine`
-The machine module contains specific functions related to the hardware. It allows to achieve control of CPU, timers, buses, memory and other hardware blocks on a system.
+This module contains specific functions related to the hardware.    
+It allows to achieve control of CPU, timers, buses, memory and other hardware blocks on a system.
 
-<div class="grid grid-cols-2 gap-5 [&_table]:table [&_table]:w-full">
+<div class="flex flex-row gap-5 pt-5">
 <div>
 
-## Chip
+### Chip
 | Function                       | Purpose                                                   |
 | ------------------------------ | --------------------------------------------------------- |
 | `freq()`                       | Return CPU frequency in Hz                                |
@@ -27,7 +28,7 @@ The machine module contains specific functions related to the hardware. It allow
 </div>
 <div>
 
-## Peripheral
+### Peripheral
 | Class                   | Purpose                                              |
 | ----------------------- | ---------------------------------------------------- |
 | `Pin`                   | Digital I/O                                          |

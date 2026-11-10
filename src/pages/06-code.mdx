@@ -2,8 +2,8 @@
 layout: ../layouts/Slide.astro
 title: Basics of MicroPython
 page: 6
-next: /shine
-prev: /why
+next: /07-shine
+prev: /05-why
 ---
 import PythonEditor from "../components/PythonEditor.astro";
 import MicroPythonEditor from "../components/MicroPythonEditor.astro";
@@ -14,7 +14,6 @@ import MicroPythonEditor from "../components/MicroPythonEditor.astro";
 <PythonEditor code={`
 import sys
 print(sys.platform) 
-print(sys.implementation)
 msg = "Hello, World!"
 print(msg)
 `} />
@@ -22,7 +21,6 @@ print(msg)
 <MicroPythonEditor code={`
 import sys
 print(sys.platform) 
-print(sys.implementation)
 msg = "Hello, World!"
 print(msg)
 `} />

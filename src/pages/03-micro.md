@@ -2,8 +2,8 @@
 layout: ../layouts/Slide.astro
 title: Basics of MicroPython
 page: 3
-next: /devboards
-prev: /devices
+next: /04-devboards
+prev: /02-devices
 ---
 
 ### Microprocessor (MPU)
