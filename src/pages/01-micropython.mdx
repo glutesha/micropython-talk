@@ -5,6 +5,13 @@ page: 1
 next: /02-devices
 prev: /
 ---
+import { Image } from 'astro:assets';
+import micropython_logo from './images/micropython-logo.svg';
 
-# What is MicroPython?
-MicroPython is an implementation of Python 3 optimized to run on microcontrollers and devices with limited performance. It is a compiler and a runtime that runs directly on the hardware, instead of relying on an operating system.
+<div class="flex items-center gap-5">
+    <div>
+        # What is MicroPython?
+        MicroPython is an implementation of Python 3 optimized to run on microcontrollers and devices with limited performance. It is a compiler and a runtime that runs directly on the hardware, instead of relying on an operating system.
+    </div>
+<Image src={micropython_logo} alt="Micropython" class="mx-auto w-2/3 pt-5" />
+</div>

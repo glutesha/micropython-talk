@@ -2,12 +2,10 @@
 layout: ../layouts/Slide.astro
 title: Standard Libraries
 page: 9
-next: /
+next: /10-micropython
 prev: /08-difference
 ---
-import PythonEditor from "../components/PythonEditor.astro";
 import MicroPythonEditor from "../components/MicroPythonEditor.astro";
-
 
 # `machine`
 This module contains specific functions related to the hardware.    
@@ -19,11 +17,11 @@ It allows to achieve control of CPU, timers, buses, memory and other hardware bl
 ### Chip
 | Function                       | Purpose                                                   |
 | ------------------------------ | --------------------------------------------------------- |
-| `freq()`                       | Return CPU frequency in Hz                                |
+| `freq()`                       | Return CPU frequency in Hertz                             |
 | `reset()`                      | Reboot the board                                          |
 | `unique_id()`                  | Return unique identifier of a chip                        |
-| `lightsleep()`                 | Low-power sleep, wakes up and continues the program       |
-| `deepsleep()`                  | Deepest sleep, the board reboots on wake-up               |
+| `lightsleep()`                 | Low-power sleep, resumes on wake-up                       |
+| `deepsleep()`                  | Deepest sleep, reboots on wake-up                         |
 
 </div>
 <div>

@@ -1,0 +1,33 @@
+---
+layout: ../layouts/Slide.astro
+title: Standard Libraries
+page: 10
+next: /11-optimisation
+prev: /09-machine
+---
+import MicroPythonEditor from "../components/MicroPythonEditor.astro";
+
+
+# `micropython`
+Access and control MicroPython internals.
+
+<div class="flex flex-row gap-5 pt-5">
+<div>
+
+| Function                       | Purpose                                                                        |
+| ------------------------------ | ------------------------------------------------------------------------------ |
+| `opt_level([level])`           | Return current optimisation level                                              |
+| `mem_info()`                   | Print information about currently used memory                                  |
+| `stack_use()`                  | Return an integer representing the current amount of stack that is being used. |
+
+</div>
+</div>
+
+<div class="flex">
+<MicroPythonEditor code={`
+import micropython
+print("opt level:", micropython.opt_level())
+print("stack:", micropython.stack_use(), "bytes")
+micropython.mem_info()
+`} />
+</div>

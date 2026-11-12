@@ -5,7 +5,6 @@ page: 7
 next: /08-difference
 prev: /06-code
 ---
-import PythonEditor from "../components/PythonEditor.astro";
 import MicroPythonEditor from "../components/MicroPythonEditor.astro";
 
 
@@ -15,8 +14,10 @@ import MicroPythonEditor from "../components/MicroPythonEditor.astro";
 from neopixel import NeoPixel
 from machine import Pin
 
-pixel = NeoPixel(Pin(8), 1)
-pixel[0] = (255, 255, 255)
+pixel = NeoPixel(Pin(16), 25)
+
+for p in range(25):
+    pixel[p] = (0 + p, 10, 25 - p)
 pixel.write()
 
 print("Shine bright like a diamond!")
