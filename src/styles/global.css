@@ -119,3 +119,8 @@ codapi-output code {
 .mpy-editor .cm-editor, .py-editor .cm-editor {
     @apply max-h-[60vh]
 }
+
+::view-transition-old(*.chapter):not(:only-child),
+::view-transition-new(*.chapter):not(:only-child) {
+    @apply animate-none!
+}

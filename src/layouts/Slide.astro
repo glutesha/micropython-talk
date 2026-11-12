@@ -17,6 +17,8 @@ const { frontmatter } = Astro.props;
     <body class="bg-neutral-900 text-neutral-50 font-text">
         <p
             transition:animate="slide"
+            transition:name={`chapter-${frontmatter.title}`}
+            style="view-transition-class: chapter"
             class="fixed top-0 p-5 text-3xl font-light"
         >
             {frontmatter.title}
