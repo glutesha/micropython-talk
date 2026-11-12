@@ -15,8 +15,20 @@ h3 {
     @apply text-6xl font-bold pt-8 pb-3
 }
 
+ul {
+    @apply list-disc pl-12 my-4 marker:text-neutral-500
+}
+
+ol {
+    @apply list-decimal pl-12 my-4 marker:text-neutral-500
+}
+
+li {
+    @apply pl-2 py-1
+}
+
 hr {
-    @apply border-neutral-700 border-t-2 mt-5 rounded-full
+    @apply border-neutral-700 border-t-2 my-8 rounded-full
 }
 
 code {
@@ -101,4 +113,9 @@ codapi-output a{
 
 codapi-output code {
     @apply p-0 bg-transparent rounded-none outline-0 block text-4xl leading-tight
+}
+
+/* Long code scrolls inside the editor instead of pushing the slide off-screen */
+.mpy-editor .cm-editor, .py-editor .cm-editor {
+    @apply max-h-[60vh]
 }
