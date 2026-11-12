@@ -1,20 +1,21 @@
 ---
 layout: ../layouts/Slide.astro
-title: Standard Libraries
+title: Standard Library
 page: 13
-next: /
+next: /14-minifications
 prev: /12-decorators
 ---
 import MicroPythonEditor from "../components/MicroPythonEditor.astro";
 
 <div>
 <MicroPythonEditor code = {`
+# Comparison Benchmark (Thermometer)
 import neopixel
 import machine
 import array
 import time
 
-pixels = neopixel.NeoPixel(machine.Pin(16), 25, bpp = 3); # Matrix
+pixels = neopixel.NeoPixel(machine.Pin(16), 25); # Matrix
 
 N = 4096 # Sample number
 samples = array.array("H", [0] * N) # Sample Buffer

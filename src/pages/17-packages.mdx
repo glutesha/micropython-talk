@@ -1,0 +1,20 @@
+---
+layout: ../layouts/Slide.astro
+title: Language differences
+page: 17
+next: /
+prev: /16-walrus
+---
+import MicroPythonEditor from "../components/MicroPythonEditor.astro";
+
+# Package Management
+As an alternative to Python's `pip`, network-capable boards include the `mip` module, which can install packages from micropython-lib and from third-party sites (including GitHub, GitLab).
+The most common way to use `mip` is from the REPL:
+
+<div class="flex">
+<MicroPythonEditor code={`
+import mip
+mip.install("pickle")  # Installs the latest version of "pickle"
+`} />
+</div>
+If your board doesn't have internet access, you can use `mpremote mip install pkgname` from your terminal (with `mpremote` installed).

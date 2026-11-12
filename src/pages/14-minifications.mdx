@@ -1,0 +1,27 @@
+---
+layout: ../layouts/Slide.astro
+title: Language differences
+page: 14
+next: /15-integers
+prev: /13-thermometer
+---
+import MicroPythonEditor from "../components/MicroPythonEditor.astro";
+import PythonEditor from "../components/PythonEditor.astro";
+
+# Language differences
+MicroPython implements a smaller subset of the standard library. To keep the firmware small, its parser also skips some of CPython’s checks, so it accepts code that CPython would reject.
+
+----
+for example, allows type annotations where CPython forbids them.
+
+<div class="flex gap-5">
+<PythonEditor code={`
+def f(): print('test'): int
+def f(): x, y: int
+`} />
+    
+<MicroPythonEditor code={`
+def f(): print('test'): int
+def f(): x, y: int
+`} />
+</div>
