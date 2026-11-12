@@ -7,6 +7,10 @@ h1 {
     @apply text-8xl font-bold pt-8 pb-3
 }
 
+:is(p, li, td) a {
+    @apply text-cyan-400 hover:text-cyan-300
+}
+
 h2 {
     @apply text-7xl font-bold pt-8 pb-3
 }
