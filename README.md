@@ -1,43 +1,26 @@
-# Astro Starter Kit: Minimal
+# Basics of MicroPython
+
+A slideshow talk introducing MicroPython, built with [Astro](https://astro.build), MDX and Tailwind CSS.
+
+Code examples on the slides are live: Python snippets run in the cloud via [Codapi](https://codapi.org), and MicroPython snippets run on a real board connected over USB.
+
+## Running
+
+Requires Node.js 22+.
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev
+npm run build
+npm run preview
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Live MicroPython
 
-## 🚀 Project Structure
+MicroPython editors talk to a board through the [Web Serial API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API), so use a compatible browser.
 
-Inside of your Astro project, you'll see the following folders and files:
+1. Flash MicroPython onto the board and connect it over USB.
+2. Press **Run** in a MicroPython editor and pick the board's port.
+3. The code is sent through the raw REPL at 115200 baud. Runs longer than 10s are interrupted with `Ctrl-C`.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Some examples assume a Raspberry Pi Pico (RP2040), e.g. the thermometer slide uses the internal temperature sensor on `ADC(4)` and a 5×5 NeoPixel matrix on `Pin(16)`.

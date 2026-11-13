@@ -7,13 +7,29 @@ prev: /17-setting-up
 ---
 import MicroPythonEditor from "../components/MicroPythonEditor.astro";
 
-# Package Management
-As an alternative to Python's `pip`, network-capable boards include the `mip` module, which can install packages from micropython-lib and from third-party sites (including GitHub, GitLab).
-The most common way to use `mip` is from the REPL:
+# CLI: `mpremote`
+Provides an integrated set of utilities to remotely interact with, manage the filesystem on, and automate a MicroPython device over a serial connection. Install it with:
 
-<div class="flex">
-<MicroPythonEditor code={`
-import mip
-mip.install("pickle")  # Installs the latest version of "pickle"
-`} />
-</div>
+```sh
+pip install --user mpremote
+```
+
+| Command                     | Purpose                                                |     |
+| --------------------------- | ------------------------------------------------------ | --- |
+| `mpremote connect list`     | List devices                                           |     |
+| `mpremote connect <device>` | Connect to a device (`auto` is an option too)          |     |
+| `mpremote disconnect`       | Disconnect from a device                               |     |
+| `mpremote soft-reset`       | Clear out the Python heap and restart the interpreter. |     |
+| `mpremote repl`             | Enter the REPL on the connected device                 |     |
+-----
+You can also use the package manager in case your board doesn't have internet access:
+
+```sh
+mpremote mip install <packages...>
+```
+
+Or even mount the device filesystem into a folder:
+
+```sh
+mpremote mount [options] <local-dir>
+```

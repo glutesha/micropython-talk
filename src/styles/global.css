@@ -2,6 +2,19 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap");
 @import "tailwindcss";
 
+/* Shell */
+pre[data-language="sh"] {
+    @apply bg-neutral-950! overflow-y-hidden my-4 px-6 py-4 rounded-md outline-1 outline-neutral-700 font-code text-4xl w-fit max-w-full
+}
+
+pre[data-language="sh"] code {
+    @apply p-0 m-0 bg-transparent outline-0
+}
+
+pre[data-language="sh"] .line::before {
+    @apply content-['$_'] text-neutral-500 select-none
+}
+
 /* Markdown */
 h1 {
     @apply text-8xl font-bold pt-8 pb-3
@@ -17,6 +30,10 @@ h2 {
 
 h3 {
     @apply text-6xl font-bold pt-8 pb-3
+}
+
+h4 {
+    @apply font-bold pt-7 pb-2 flex items-center gap-5 before:content-[''] before:size-4 before:rounded-full before:bg-neutral-500
 }
 
 ul {
@@ -44,7 +61,7 @@ blockquote {
 }
 
 table {
-    @apply block w-fit max-w-full overflow-x-auto my-1 rounded-lg outline-1 outline-neutral-700
+    @apply block w-fit max-w-full overflow-x-auto my-4 rounded-lg outline-1 outline-neutral-700
 }
 
 th {
