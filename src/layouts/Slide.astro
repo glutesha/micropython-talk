@@ -29,11 +29,11 @@ const PUBLIC_GIT_COMMIT = (
             transition:animate="slide"
             transition:name={`chapter-${frontmatter.title}`}
             style="view-transition-class: chapter"
-            class="fixed top-0 p-5 text-3xl font-light"
+            class="fixed top-0 p-15 md:p-5 text-6xl md:text-3xl font-light"
         >
             {frontmatter.title}
         </p>
-        <div class="fixed right-1 text-3xl m-5 text-neutral-700">
+        <div class="fixed right-1 text-6xl md:text-3xl p-15 md:p-5 text-neutral-700">
             <p>{PUBLIC_GIT_COMMIT}</p>
         </div>
         <main
@@ -45,11 +45,11 @@ const PUBLIC_GIT_COMMIT = (
         >
             <slot />
         </main>
-        <div class="fixed bottom-0 -mb-5 p-5 flex gap-2 items-center">
-            <Icon class="size-8" />
-            <p class="font-light text-3xl">MicroPython</p>
+        <div class="fixed bottom-0 p-15 md:p-5 flex gap-3 md:gap-2 items-center">
+            <Icon class="size-20 md:size-8" />
+            <p class="font-light text-7xl md:text-3xl">MicroPython</p>
         </div>
-        <div class="flex flex-row gap-5 fixed bottom-0 right-0 p-5 text-4xl">
+        <div class="flex flex-row gap-5 fixed bottom-0 right-0 p-15 md:p-5 text-9xl md:text-4xl">
             <a href={frontmatter.prev}>&lt;</a>
             <p
                 transition:animate="slide"
@@ -79,11 +79,34 @@ const PUBLIC_GIT_COMMIT = (
                       : null;
                 if (!dir) return;
 
+                if (go(dir)) event.preventDefault();
+            });
+
+            function go(dir: "next" | "prev") {
                 const url = document.getElementById("slide")?.dataset[dir];
-                if (url) {
-                    event.preventDefault();
-                    navigate(url);
-                }
+                if (url) navigate(url);
+                return !!url;
+            }
+
+            let startX = 0;
+            let startY = 0;
+            let tracking = false;
+
+            window.addEventListener("touchstart", (event) => {
+                const target = event.target as HTMLElement;
+                tracking =
+                    event.touches.length === 1 &&
+                    !target.closest(".cm-editor, pre, table, codapi-output");
+                startX = event.touches[0].clientX;
+                startY = event.touches[0].clientY;
+            });
+
+            window.addEventListener("touchend", (event) => {
+                if (!tracking) return;
+                const dx = event.changedTouches[0].clientX - startX;
+                const dy = event.changedTouches[0].clientY - startY;
+                if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5)
+                    go(dx < 0 ? "next" : "prev");
             });
         </script>
         <script

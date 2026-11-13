@@ -55,7 +55,7 @@ code {
 }
 
 blockquote {
-    @apply border-l-6 border-neutral-700 pl-4 my-4;
+    @apply border-l-2 md:border-l-6 border-neutral-700 pl-4 my-4;
 }
 
 table {
