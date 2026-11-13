@@ -1,9 +1,16 @@
 ---
 import "../styles/global.css";
 import Icon from "../../public/favicon.svg";
+import { execSync } from "node:child_process";
 
 import { ClientRouter } from "astro:transitions";
 const { frontmatter } = Astro.props;
+
+const PUBLIC_GIT_COMMIT = (
+    process.env.PUBLIC_GIT_COMMIT ||
+    execSync("git rev-parse --short HEAD").toString() ||
+    " "
+).slice(0, 7);
 ---
 
 <html lang="en">
@@ -23,6 +30,9 @@ const { frontmatter } = Astro.props;
         >
             {frontmatter.title}
         </p>
+        <div class="fixed right-1 text-3xl m-5 text-neutral-700">
+            <p>{PUBLIC_GIT_COMMIT}</p>
+        </div>
         <main
             id="slide"
             data-next={frontmatter.next}
@@ -40,7 +50,7 @@ const { frontmatter } = Astro.props;
             <a href={frontmatter.prev}>&lt;</a>
             <p
                 transition:animate="slide"
-                class="w-[3ch] text-center tabular-nums"
+                class="w-[3ch] mt-0.5 text-center tabular-nums"
             >
                 {frontmatter.page}
             </p>
