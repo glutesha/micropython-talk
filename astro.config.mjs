@@ -1,30 +1,30 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig } from "astro/config";
 import { satteri } from "@astrojs/markdown-satteri";
 
-import tailwindcss from '@tailwindcss/vite';
+import tailwindcss from "@tailwindcss/vite";
 
-import mdx from '@astrojs/mdx';
+import mdx from "@astrojs/mdx";
 
-import node from '@astrojs/node';
+import node from "@astrojs/node";
 
 // https://astro.build/config
 export default defineConfig({
-  vite: {
-    plugins: [tailwindcss()]
-  },
+    vite: {
+        plugins: [tailwindcss()],
+    },
 
-  markdown: {
-    processor: satteri({
-      features: {
-        smartPunctuation: false
-      }
+    markdown: {
+        processor: satteri({
+            features: {
+                smartPunctuation: false,
+            },
+        }),
+    },
+
+    integrations: [mdx()],
+
+    adapter: node({
+        mode: "standalone",
     }),
-  },
-
-  integrations: [mdx()],
-
-  adapter: node({
-    mode: 'standalone'
-  })
 });

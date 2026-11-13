@@ -4,56 +4,56 @@
 
 /* Shell */
 pre[data-language="sh"] {
-    @apply bg-neutral-950! overflow-y-hidden my-4 px-6 py-4 rounded-md outline-1 outline-neutral-700 font-code text-4xl w-fit max-w-full
+    @apply bg-neutral-950! overflow-y-hidden my-4 px-6 py-4 rounded-md outline-1 outline-neutral-700 font-code text-4xl w-fit max-w-full;
 }
 
 pre[data-language="sh"] code {
-    @apply p-0 m-0 bg-transparent outline-0
+    @apply p-0 m-0 bg-transparent outline-0;
 }
 
 pre[data-language="sh"] .line::before {
-    @apply content-['$_'] text-neutral-500 select-none
+    @apply content-['$_'] text-neutral-500 select-none;
 }
 
 /* Markdown */
 h1 {
-    @apply text-8xl font-bold pt-8 pb-3
+    @apply text-8xl font-bold pt-8 pb-3;
 }
 
 :is(p, li, td) a {
-    @apply text-cyan-400 hover:text-cyan-300
+    @apply text-cyan-400 hover:text-cyan-300;
 }
 
 h2 {
-    @apply text-7xl font-bold pt-8 pb-3
+    @apply text-7xl font-bold pt-8 pb-3;
 }
 
 h3 {
-    @apply text-6xl font-bold pt-8 pb-3
+    @apply text-6xl font-bold pt-8 pb-3;
 }
 
 h4 {
-    @apply font-bold pt-7 pb-2 flex items-center gap-5 before:content-[''] before:size-4 before:rounded-full before:bg-neutral-500
+    @apply font-bold pt-7 pb-2 flex items-center gap-5 before:content-[''] before:size-4 before:rounded-full before:bg-neutral-500;
 }
 
 ul {
-    @apply list-disc pl-12 my-4 marker:text-neutral-500
+    @apply list-disc pl-12 my-4 marker:text-neutral-500;
 }
 
 ol {
-    @apply list-decimal pl-12 my-4 marker:text-neutral-500
+    @apply list-decimal pl-12 my-4 marker:text-neutral-500;
 }
 
 li {
-    @apply pl-2 py-1
+    @apply pl-2 py-1;
 }
 
 hr {
-    @apply border-neutral-700 border-t-2 my-8 rounded-full
+    @apply border-neutral-700 border-t-2 my-8 rounded-full;
 }
 
 code {
-    @apply bg-neutral-800 outline-1 outline-neutral-700 px-1 mx-1 rounded-md text-wrap wrap-break-word
+    @apply bg-neutral-800 outline-1 outline-neutral-700 px-1 mx-1 rounded-md text-wrap wrap-break-word;
 }
 
 blockquote {
@@ -61,23 +61,24 @@ blockquote {
 }
 
 table {
-    @apply block w-fit max-w-full overflow-x-auto my-4 rounded-lg outline-1 outline-neutral-700
+    @apply block w-fit max-w-full overflow-x-auto my-4 rounded-lg outline-1 outline-neutral-700;
 }
 
 th {
-    @apply bg-neutral-800 font-semibold text-left
+    @apply bg-neutral-800 font-semibold text-left;
 }
 
-th, td {
-    @apply px-4 py-3 border-b text-4xl border-neutral-700
+th,
+td {
+    @apply px-4 py-3 border-b text-4xl border-neutral-700;
 }
 
 tr:last-child td {
-    @apply border-b-0
+    @apply border-b-0;
 }
 
 tbody tr:hover {
-    @apply bg-neutral-800/50
+    @apply bg-neutral-800/50;
 }
 
 html {
@@ -87,61 +88,62 @@ html {
 
 /* Fonts */
 @theme {
-  --font-text: "Inter", sans-serif;
-  --font-code: "JetBrains Mono", sans-serif;
+    --font-text: "Inter", sans-serif;
+    --font-code: "JetBrains Mono", sans-serif;
 
-  @keyframes rainbow {
-    0% {
-      background-position: 0% 50%;
+    @keyframes rainbow {
+        0% {
+            background-position: 0% 50%;
+        }
+        50% {
+            background-position: 100% 50%;
+        }
+        100% {
+            background-position: 0% 50%;
+        }
     }
-    50% {
-      background-position: 100% 50%;
-    }
-    100% {
-      background-position: 0% 50%;
-    }
-  }
 }
 
 /* Codapi */
 codapi-toolbar {
-    @apply flex flex-row items-center w-150 gap-5 p-2 -ml-2.5 pt-4
+    @apply flex flex-row items-center w-150 gap-5 p-2 -ml-2.5 pt-4;
 }
 
 codapi-toolbar button {
-    @apply h-15 w-25 text-[2.75rem] bg-neutral-600 rounded-xl shadow-black transition-all ease-in-out duration-200
+    @apply h-15 w-25 text-[2.75rem] bg-neutral-600 rounded-xl shadow-black transition-all ease-in-out duration-200;
 }
 
 codapi-toolbar button:hover {
-    @apply bg-neutral-500 -translate-y-0.5
+    @apply bg-neutral-500 -translate-y-0.5;
 }
 
 codapi-toolbar button:active {
-    @apply bg-neutral-500 translate-y-0.5
+    @apply bg-neutral-500 translate-y-0.5;
 }
 
 codapi-status {
-    @apply flex flex-row gap-2 font-code mr-auto fill-neutral-100
+    @apply flex flex-row gap-2 font-code mr-auto fill-neutral-100;
 }
 
 codapi-output {
-    @apply flex flex-col bg-neutral-950 mt-2 p-5 rounded-md outline-1 outline-neutral-700
+    @apply flex flex-col bg-neutral-950 mt-2 p-5 rounded-md outline-1 outline-neutral-700;
 }
 
-codapi-output a{
-    @apply text-3xl self-end absolute -mt-5 -mr-3
+codapi-output a {
+    @apply text-3xl self-end absolute -mt-5 -mr-3;
 }
 
 codapi-output code {
-    @apply p-0 bg-transparent rounded-none outline-0 block text-4xl leading-tight
+    @apply p-0 bg-transparent rounded-none outline-0 block text-4xl leading-tight;
 }
 
 /* Long code scrolls inside the editor instead of pushing the slide off-screen */
-.mpy-editor .cm-editor, .py-editor .cm-editor {
-    @apply max-h-[60vh]
+.mpy-editor .cm-editor,
+.py-editor .cm-editor {
+    @apply max-h-[60vh];
 }
 
 ::view-transition-old(*.chapter):not(:only-child),
 ::view-transition-new(*.chapter):not(:only-child) {
-    @apply animate-none!
+    @apply animate-none!;
 }
