@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 import { satteri } from "@astrojs/markdown-satteri";
 
 import tailwindcss from "@tailwindcss/vite";
@@ -23,6 +23,24 @@ export default defineConfig({
     },
 
     integrations: [mdx()],
+
+    fonts: [
+        {
+            provider: fontProviders.google(),
+            name: "Inter",
+            cssVariable: "--font-inter",
+            weights: ["100 900"],
+            styles: ["normal", "italic"],
+        },
+        {
+            provider: fontProviders.google(),
+            name: "JetBrains Mono",
+            cssVariable: "--font-jetbrains-mono",
+            weights: ["100 800"],
+            styles: ["normal", "italic"],
+            fallbacks: ["monospace"],
+        },
+    ],
 
     adapter: node({
         mode: "standalone",

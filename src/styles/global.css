@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap");
 @import "tailwindcss";
 
 /* Shell */
@@ -88,8 +86,8 @@ html {
 
 /* Fonts */
 @theme {
-    --font-text: "Inter", sans-serif;
-    --font-code: "JetBrains Mono", sans-serif;
+    --font-text: var(--font-inter);
+    --font-code: var(--font-jetbrains-mono);
 
     @keyframes rainbow {
         0% {

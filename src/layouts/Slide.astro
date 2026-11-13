@@ -4,6 +4,7 @@ import Icon from "../../public/favicon.svg";
 import { execSync } from "node:child_process";
 
 import { ClientRouter } from "astro:transitions";
+import { Font } from "astro:assets";
 const { frontmatter } = Astro.props;
 
 const PUBLIC_GIT_COMMIT = (
@@ -20,6 +21,8 @@ const PUBLIC_GIT_COMMIT = (
         <meta name="viewport" content="width=device-width" />
         <meta name="generator" content={Astro.generator} />
         <title>MicroPython</title>
+        <Font cssVariable="--font-inter" preload />
+        <Font cssVariable="--font-jetbrains-mono" preload />
     </head>
     <body class="bg-neutral-900 text-neutral-50 font-text">
         <p
