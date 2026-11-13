@@ -2,26 +2,26 @@
 layout: ../layouts/Slide.astro
 title: Language differences
 page: 16
-next: /17-setting-up
-prev: /15-integers
+next: /17-walrus
+prev: /15-minifications
 ---
 import MicroPythonEditor from "../components/MicroPythonEditor.astro";
 import PythonEditor from "../components/PythonEditor.astro";
 
-... or lets you use the walrus operator (`:=`) in a nested comprehension to assign to the outer iteration variable.
+... or doesn't care about the order of the **_** symbols in integers.
 
 <div class="flex gap-5">
 <PythonEditor code={`
-print([
-    [(j := i) for i in range(2)]
-    for j in range(2)
-])
+n = 1_000_000
+n = 1__000___000
+n = 1_000_000_
+print(n)
 `} />
-
+    
 <MicroPythonEditor code={`
-print([
-    [(j := i) for i in range(2)]
-    for j in range(2)
-])
+n = 1_000_000
+n = 1__000___000
+n = 1_000_000_
+print(n)
 `} />
 </div>

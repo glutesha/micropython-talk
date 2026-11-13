@@ -1,0 +1,27 @@
+---
+layout: ../layouts/Slide.astro
+title: Language differences
+page: 17
+next: /18-setting-up
+prev: /16-integers
+---
+import MicroPythonEditor from "../components/MicroPythonEditor.astro";
+import PythonEditor from "../components/PythonEditor.astro";
+
+... or lets you use the walrus operator (`:=`) in a nested comprehension to assign to the outer iteration variable.
+
+<div class="flex gap-5">
+<PythonEditor code={`
+print([
+    [(j := i) for i in range(2)]
+    for j in range(2)
+])
+`} />
+
+<MicroPythonEditor code={`
+print([
+    [(j := i) for i in range(2)]
+    for j in range(2)
+])
+`} />
+</div>

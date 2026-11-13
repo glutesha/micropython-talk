@@ -1,0 +1,37 @@
+---
+layout: ../layouts/Slide.astro
+title: Standard Library
+page: 10
+next: /11-micropython
+prev: /09-machine
+---
+import MicroPythonEditor from "../components/MicroPythonEditor.astro";
+import { Image } from 'astro:assets';
+import overclocking from './images/overclocking.png';
+
+# Overclocking
+
+<div class="flex items-center gap-10">
+<div class="flex flex-1 min-w-0">
+<MicroPythonEditor code={`
+import machine, time
+
+def bench():
+    start = time.ticks_us()
+    total = 0
+    for i in range(20000):
+        total += i
+    return time.ticks_diff(time.ticks_us(), start)
+
+default = machine.freq()
+print(f"Default: {default // 1_000_000} MHz")
+
+try:
+    machine.freq(250_000_000)
+    print(f"{machine.freq() // 1_000_000} MHz: {bench()} us")
+finally:
+    machine.freq(default)
+`} />
+</div>
+<Image src={overclocking} alt="Overclocking with Nitrogen" class="h-[60vh] w-auto mt-10 shrink-0 rounded-lg object-cover"/>
+</div>
