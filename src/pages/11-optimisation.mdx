@@ -7,9 +7,8 @@ prev: /10-micropython
 ---
 import MicroPythonEditor from "../components/MicroPythonEditor.astro";
 
-# Optimisation
 ## `const()` declaration
-Used to declare that the expression is a constant so that the compiler can optimise it. It evaluates the expression at compile time and substitutes the resulting value directly into the bytecode. The argument to `const()` may be anything which, at compile time, evaluates to an integer.
+Acts similarly to `#define` macros in C++.
 <div class="flex">
 <MicroPythonEditor code={`
 from micropython import const

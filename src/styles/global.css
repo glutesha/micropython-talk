@@ -6,7 +6,7 @@ pre[data-language="sh"] {
 }
 
 pre[data-language="sh"] code {
-    @apply p-0 m-0 bg-transparent outline-0;
+    @apply p-0 m-0 bg-transparent outline-0 text-nowrap;
 }
 
 pre[data-language="sh"] .line::before {
@@ -18,7 +18,7 @@ h1 {
     @apply text-8xl font-bold pt-8 pb-3;
 }
 
-:is(p, li, td) a {
+:is(p, li, td, h4) a {
     @apply text-cyan-400 hover:text-cyan-300;
 }
 
@@ -88,18 +88,6 @@ html {
 @theme {
     --font-text: var(--font-inter);
     --font-code: var(--font-jetbrains-mono);
-
-    @keyframes rainbow {
-        0% {
-            background-position: 0% 50%;
-        }
-        50% {
-            background-position: 100% 50%;
-        }
-        100% {
-            background-position: 0% 50%;
-        }
-    }
 }
 
 /* Codapi */

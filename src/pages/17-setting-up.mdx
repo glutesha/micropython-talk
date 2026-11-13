@@ -5,25 +5,41 @@ page: 17
 next: /18-viper
 prev: /16-walrus
 ---
-# Installing Micropython
-There three most common approaches depending on the type of board you have.
+# Installing MicroPython
+Three common ways, depending on your board.
 
-#### UF2
-If your development board has a mass storage device flashing mode (Raspberry Pi Pico, Adafruit nRF52840 boards) you can just download the corresponding `.uf2` release file, hold down the BOOT/BOOTSEL button on the board, connect it to the computer and just drag the file onto the storage device.
-#### ESP32
-If your development board is from an ESP32 family, you'll either need to download a corresponding `.bin` release file and flash it using `esptool` or web based interfaces like [esptool.spacehuhn.com](https://esptool.spacehuhn.com/).
+<div class="grid grid-cols-3 gap-5 mt-5 [&_pre]:text-3xl! [&_pre]:w-full!">
+<div class="rounded-lg outline-1 outline-neutral-700 p-8">
+<p class="text-neutral-400">Raspberry Pi Pico, nRF52840</p>
+<h3 class="pt-2">UF2</h3>
+<ol class="my-2">
+<li>Hold <strong>BOOTSEL</strong></li>
+<li>Plug in USB</li>
+<li>Drag the <code>.uf2</code> file onto the drive</li>
+</ol>
+</div>
+<div class="rounded-lg outline-1 outline-neutral-700 p-8">
+<p class="text-neutral-400">ESP32 family</p>
+<h3 class="pt-2">ESP32</h3>
+<p>Flash a <code>.bin</code> with <code>esptool</code> or <a href="https://esptool.spacehuhn.com/">esptool.spacehuhn.com</a></p>
 
 ```sh
 esptool erase_flash
-esptool --baud 460800 write_flash 0x1000 firmware.bin
+esptool write_flash 0x1000 fw.bin
 ```
 
-#### STM32
-If you have an STM32-based development board, you'll need to use `st-flash` or STM32 Cube Programmer and either `.bin` or a `.hex` file. Also you can use `make deploy` when building from source.
+</div>
+<div class="rounded-lg outline-1 outline-neutral-700 p-8">
+<p class="text-neutral-400">STM32 boards</p>
+<h3 class="pt-2">STM32</h3>
+<p>Flash a <code>.bin</code> or <code>.hex</code> with <code>st-flash</code> or STM32CubeProgrammer</p>
 
 ```sh
-st-flash write firmware.bin 0x08000000
+st-flash write fw.bin 0x8000000
 ```
+
+</div>
+</div>
 
 ------
 

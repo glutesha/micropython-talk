@@ -5,10 +5,11 @@ page: 8
 next: /09-machine
 prev: /07-shine
 ---
-# Differences with CPython
-Main difference between MicroPython and CPython are the **standard libraries**:
+# Standard library
 <div class="py-2" />
-The standard Python libraries like `asyncio`, `math`, `socket`, `os`, `random` and others have been "micro-ified" to use less memory of a microcontroller. It strips them down to their core functionality and removes some of their features.   
+Libraries like `asyncio`, `math`, `socket`, `os`, `random` and others have been **stripped** down to their core functionality and some features are missing.   
+
+------
 
 <div class="py-2" />
-Besides that, MicroPython provides a variety of specific modules like `machine`, `neopixel`, `network`, `micropython`, `bluetooth` and others to utilize microcontroller's hardware.
+Besides that, MicroPython has specific modules like `machine`, `neopixel`, `network`, `micropython`, `bluetooth` and others to utilize microcontroller's hardware.
