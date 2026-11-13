@@ -8,7 +8,8 @@ prev: /11-micropython
 import MicroPythonEditor from "../components/MicroPythonEditor.astro";
 
 ## `const()` declaration
-Acts similarly to `#define` macros in C++.
+Acts similarly to `#define` macros in C++.   
+Evaluates at compile time and inserts into the bytecode.
 <div class="flex">
 <MicroPythonEditor code={`
 from micropython import const

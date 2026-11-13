@@ -24,10 +24,10 @@ def bench():
     return time.ticks_diff(time.ticks_us(), start)
 
 default = machine.freq()
-print(f"Default: {default // 1_000_000} MHz")
+print(f"Default - {default // 1_000_000} MHz: {bench()} us")
 
 try:
-    machine.freq(250_000_000)
+    machine.freq(150_000_000)
     print(f"{machine.freq() // 1_000_000} MHz: {bench()} us")
 finally:
     machine.freq(default)
