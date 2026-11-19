@@ -16,6 +16,8 @@ import overclocking from './images/overclocking.png';
 <MicroPythonEditor code={`
 import machine, time
 
+FREQUENCY = 125_000_000
+
 def bench():
     start = time.ticks_us()
     total = 0
@@ -24,10 +26,9 @@ def bench():
     return time.ticks_diff(time.ticks_us(), start)
 
 default = machine.freq()
-print(f"Default - {default // 1_000_000} MHz: {bench()} us")
 
 try:
-    machine.freq(150_000_000)
+    machine.freq(FREQUENCY)
     print(f"{machine.freq() // 1_000_000} MHz: {bench()} us")
 finally:
     machine.freq(default)

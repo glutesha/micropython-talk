@@ -41,7 +41,6 @@ It allows to achieve control of CPU, timers, buses, memory and other hardware bl
 <div class="flex">
 <MicroPythonEditor code={`
 import machine
-print(machine.unique_id().hex())
-print(f"{machine.freq() // 1000000} MHz")
+print(f"{machine.unique_id().hex()} {machine.freq() // 1000000} MHz")
 `} />
 </div>
