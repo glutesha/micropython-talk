@@ -33,12 +33,14 @@ import MicroPythonEditor from "../components/MicroPythonEditor.astro";
 import micropython
 @micropython.viper
 def plus():
-    viper_a = int(2_147_483_647)
-    print(viper_a + viper_a)
+    a = int(2_147_483_647)
+    print(a + a)
 plus()
 `} />
 <MicroPythonEditor code={`
-a = 2_147_483_647
-print(a + a)
+def plus():
+    a = int(2_147_483_647)
+    print(a + a)
+plus()
 `} />
 </div>
