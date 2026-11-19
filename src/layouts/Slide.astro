@@ -88,6 +88,15 @@ const PUBLIC_GIT_COMMIT = (
                 return !!url;
             }
 
+            document.addEventListener("click", (event) => {
+                const target = event.target as HTMLElement;
+                if (!target.matches("codapi-toolbar > button")) return;
+                const own = target.closest("codapi-snippet");
+                document
+                    .querySelectorAll<HTMLElement & { execute?: () => void }>("codapi-snippet")
+                    .forEach((s) => s !== own && s.execute?.());
+            });
+
             let startX = 0;
             let startY = 0;
             let tracking = false;
