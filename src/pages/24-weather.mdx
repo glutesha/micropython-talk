@@ -1,0 +1,110 @@
+---
+layout: ../layouts/Slide.astro
+title: Standard Library
+page: 24
+next: /
+prev: /23-CLI
+---
+import MicroPythonEditor from "../components/MicroPythonEditor.astro";
+
+<div>
+<MicroPythonEditor code = {`
+# Kettle to the internet! (Net Thermometer)
+
+import network # Wi-Fi Connectivity
+import requests # Micropython's implementation of standard requests library
+import neopixel # LED Control
+import machine # Onboard pin connectivity
+import time
+import sys
+
+
+pixel = neopixel.NeoPixel(machine.Pin(8), 1) # Onboard Neopixel LED
+
+
+def mean(massive):
+    return sum(massive) / len(massive)
+
+def map_range(inp, in_min, in_max, out_min, out_max):
+    return out_min + (inp - in_min) / (in_max - in_min) * (out_max - out_min)
+
+def set_params(url, params):
+    url += "?"
+    for name, value in params.items():
+        url += name + "=" + str(value) + "&"
+    
+    return url
+
+def get_temp_range(lat, long, start="2024-10-23", end="2026-10-23"):
+    url = "https://archive-api.open-meteo.com/v1/archive"
+    
+    params = {
+        "latitude": lat,
+        "longitude": long,
+        "start_date": start,
+        "end_date": end,
+        "daily": "temperature_2m_max,temperature_2m_min"
+    }
+    
+    response = requests.get(set_params(url, params), timeout=10)
+    data = response.json()
+    daily = data["daily"]
+    
+    highs, lows = {}, {}
+    
+    for day, hi, lo in zip(daily["time"], daily["temperature_2m_max"], daily["temperature_2m_min"]):
+        month = int(day[5:7])
+        
+    highs.setdefault(month, []).append(hi)
+    lows.setdefault(month, []).append(lo)
+    
+    response.close()
+    return max(mean(month) for month in highs.values()), min(mean(month) for month in lows.values())
+    
+def get_temperature(lat, long):
+    url = "https://api.open-meteo.com/v1/forecast"
+    
+    params = {
+        "latitude": lat,
+        "longitude": long,
+        "current": "temperature_2m"
+    }
+    
+    response = requests.get(set_params(url, params), timeout=10)
+    data = response.json()
+    temp = data["current"]["temperature_2m"]
+    response.close()
+    
+    return temp
+
+
+def set_led_temperature(temp, min_temp, max_temp):
+    r, g, b = 0, 0, 0
+    middle = mean([min_temp, max_temp])
+    
+    if temp < middle:
+        r = 0
+        g = int(map_range(temp, min_temp, middle, 0, 255))
+        b = int(map_range(temp, min_temp, middle, 255, 0))
+    else:
+        r = int(map_range(temp, middle, max_temp, 0, 255))
+        g = int(map_range(temp, middle, max_temp, 255, 0))
+        b = 0
+
+    pixel[0] = (r, g, b)
+    pixel.write()
+        
+latitude = 53.073635
+longitude = 8.806422
+
+coordinates = (latitude, longitude)
+
+temp = get_temperature(*coordinates)
+print("Temperature in Bremen: " + str(temp) + "°C")
+
+max_temp, min_temp = get_temp_range(*coordinates)
+print("Range: " + str(round(min_temp, 1)) + "°C - " + str(round(max_temp, 1)) + "°C")
+
+set_led_temperature(temp, min_temp, max_temp)
+`} />
+</div>
