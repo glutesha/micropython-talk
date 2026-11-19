@@ -9,30 +9,36 @@ import MicroPythonEditor from "../components/MicroPythonEditor.astro";
 
 ## Code emitters
 
-<div class="grid grid-cols-3 gap-5 mt-5">
-    <div class="rounded-lg outline-1 outline-neutral-700 p-8">
+<div class="grid grid-cols-3 gap-5 mt-2">
+    <div class="rounded-lg outline-1 outline-neutral-700 p-4">
         <p class="text-neutral-400">default</p>
         <h3 class="pt-2">Bytecode</h3>
         <p>Run by the VM interpreter. Works for any code.</p>
     </div>
-    <div class="rounded-lg outline-1 outline-neutral-700 p-8">
+    <div class="rounded-lg outline-1 outline-neutral-700 p-4">
         <p><code>@micropython.native</code></p>
         <h3 class="pt-2">Native</h3>
         <p>Compiled to CPU instructions. <strong>Faster</strong>, most code works as is.</p>
     </div>
-    <div class="rounded-lg outline-1 outline-neutral-700 p-8">
+    <div class="rounded-lg outline-1 outline-neutral-700 p-4">
         <p><code>@micropython.viper</code></p>
         <h3 class="pt-2">Viper</h3>
         <p>Native + typed integer ops. <strong>Fastest</strong> for integer and buffer work.</p>
     </div>
 </div>
 
-<p class="mt-10 text-neutral-400">Viper pointer types</p>
-<div class="grid grid-cols-4 gap-5 mt-3 mb-6">
-    <div class="rounded-lg outline-1 outline-neutral-700 p-6 text-center"><code>ptr</code><p>object</p></div>
-    <div class="rounded-lg outline-1 outline-neutral-700 p-6 text-center"><code>ptr8</code><p>8-bit byte</p></div>
-    <div class="rounded-lg outline-1 outline-neutral-700 p-6 text-center"><code>ptr16</code><p>16-bit half-word</p></div>
-    <div class="rounded-lg outline-1 outline-neutral-700 p-6 text-center"><code>ptr32</code><p>32-bit word</p></div>
-</div>
-
 > Viper `int`s are **32-bit** and wrap on overflow: **the same code can give different results.**
+<div class="flex gap-5 -mt-10">
+<MicroPythonEditor code={`
+import micropython
+@micropython.viper
+def plus():
+    viper_a = int(2_147_483_647)
+    print(viper_a + viper_a)
+plus()
+`} />
+<MicroPythonEditor code={`
+a = 2_147_483_647
+print(a + a)
+`} />
+</div>
