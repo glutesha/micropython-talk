@@ -1,0 +1,16 @@
+---
+layout: ../layouts/Slide.astro
+title: Basics of MicroPython
+page: 2
+next: /03-micro
+prev: /01-devices
+---
+import { Image } from 'astro:assets';
+import smart from './images/smart.png';
+
+## What about other devices?
+<div class="flex items-center">
+<Image src={smart} alt="Devices with MCUs" class="w-150"/>
+Low-powered smart devices have **microcontrollers**. They don't have traditional operating systems. Instead, they have **firmwares**, written directly on the microcontroller's flash memory.
+</div>
+> What if we want to run Python on *them*?

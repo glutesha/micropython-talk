@@ -1,0 +1,17 @@
+---
+layout: ../layouts/Slide.astro
+title: Basics of MicroPython
+page: 2
+next: /03-micro
+prev: /01-micropython
+---
+import { Image } from 'astro:assets';
+import os from './images/processors.png';
+
+
+## What devices can run Python?
+<div class="flex items-center">
+<Image src={os} alt="Devices with CPUs" class="w-150"/>
+Regular Python can only run on computers with **microprocessors** using the most popular implementation called **CPython**. These devices have full operating systems (Windows, MacOS, Linux, Android, iOS, etc...)
+</div>
+> But what if we want *more*?
