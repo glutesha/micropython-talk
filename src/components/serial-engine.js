@@ -105,7 +105,7 @@
         } catch {
             const partial = buf;
             buf = "";
-            await send("\x03"); // зависло (while True и т.п.) — прерываем
+            await send("\x03");
             return {
                 stdout: partial,
                 stderr: `Timeout: ${RUN_TIMEOUT / 1000} s (Ctrl-C)`,
