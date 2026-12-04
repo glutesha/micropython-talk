@@ -11,7 +11,7 @@ on:
         # Publish server tags as releases.
         tags: ["v*.*.*"]
     pull_request:
-        branches: ["draft"]
+        branches: ["main"]
 
 env:
     # Use docker.io for Docker Hub if empty
